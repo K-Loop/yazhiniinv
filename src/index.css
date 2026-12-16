@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FFF8EB;
+  --color-cream: #FDF3E9;
+  --color-cream-elevated: #FFFBF4;
+  --color-secondary: #FFF4E8;
+  --color-burgundy: #800020;
+  --color-burgundy-dark: #650019;
+  --color-burgundy-deep: #720E20;
+  --color-gold: #C5A04B;
+  --color-gold-light: #DFC383;
+  --color-gold-border: #E8D5BD;
+  --color-sage: #89945B;
+  --color-peach: #F8E4D8;
+  --color-peach-soft: #FCE8DF;
+  --color-body: #4D2525;
+  --color-muted: #6E473B;
+
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FDF3E9;
+    color: #4D2525;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FDF3E9;
+    color: #4D2525;
+  }
+}
+
+/* Custom subtle paper grain & scrollbar styling */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes breeze-petal-sway-a {
+  0% {
+    transform: translate(0vw, -10vh) rotate(0deg) scale(0.95);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--petal-opacity, 0.78);
+  }
+  25% {
+    transform: translate(7vw, 24vh) rotate(58deg) scale(1.04);
+  }
+  50% {
+    transform: translate(11vw, 56vh) rotate(22deg) scale(0.92);
+  }
+  75% {
+    transform: translate(20vw, 86vh) rotate(105deg) scale(1.02);
+    opacity: var(--petal-opacity, 0.78);
+  }
+  92% {
+    opacity: var(--petal-opacity, 0.78);
+  }
+  100% {
+    transform: translate(28vw, 115vh) rotate(155deg) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes breeze-petal-sway-b {
+  0% {
+    transform: translate(0vw, -10vh) rotate(15deg) scale(0.92);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  30% {
+    transform: translate(10vw, 28vh) rotate(-35deg) scale(1.05);
+  }
+  55% {
+    transform: translate(15vw, 58vh) rotate(42deg) scale(0.9);
+  }
+  80% {
+    transform: translate(24vw, 88vh) rotate(-18deg) scale(1);
+    opacity: var(--petal-opacity, 0.72);
+  }
+  93% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  100% {
+    transform: translate(32vw, 115vh) rotate(75deg) scale(0.94);
+    opacity: 0;
+  }
+}
+
+.breeze-petal-a {
+  animation: breeze-petal-sway-a var(--petal-duration, 15s) ease-in-out var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.breeze-petal-b {
+  animation: breeze-petal-sway-b var(--petal-duration, 17s) ease-in-out var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
